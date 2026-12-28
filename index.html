@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190e14">
+<title>Clau & Rus | Nuestra historia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --wine: #681d39;
+  --pink: #e7a8bd;
+  --cream: #f8e9e5;
+  --dark: #190e14;
+  --muted: #c6aeb8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+}
+
+button { font: inherit; }
+
+.serif { font-family: 'Playfair Display', serif; }
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(circle at center, #492033, #190e14 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  transition: opacity 1s, visibility 1s;
+}
+
+#intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-wrap { max-width: 420px; }
+
+.small-label {
+  color: var(--pink);
+  letter-spacing: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.envelope {
+  margin: 35px auto;
+  width: 210px;
+  height: 140px;
+  background: #a94c68;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 15px 55px #0008;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c97891;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+}
+
+.heart {
+  font-size: 35px;
+  position: relative;
+  z-index: 2;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.open-btn {
+  border: 1px solid var(--pink);
+  background: transparent;
+  color: var(--cream);
+  border-radius: 30px;
+  padding: 14px 27px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: var(--wine);
+  transform: translateY(-3px);
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 0 22px 80px;
+}
+
+.hero {
+  min-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 11vw, 90px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 22px 0;
+}
+
+.hero h1 span { color: var(--pink); font-style: italic; }
+
+.subtitle {
+  color: var(--muted);
+  letter-spacing: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.hero-description {
+  max-width: 430px;
+  line-height: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 30px;
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+section { padding: 75px 0; }
+
+.section-label {
+  color: var(--pink);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 400;
+  text-align: center;
+  margin: 17px 0 40px;
+}
+
+.intro-text {
+  text-align: center;
+  max-width: 570px;
+  margin: auto;
+  line-height: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timeline {
+  max-width: 570px;
+  margin: 50px auto 0;
+  border-left: 1px solid #88445e;
+  padding-left: 27px;
+}
+
+.event {
+  position: relative;
+  padding: 0 0 42px;
+}
+
+.event:before {
+  content: "♥";
+  position: absolute;
+  left: -34px;
+  top: 0;
+  color: var(--pink);
+  background: var(--dark);
+  font-size: 14px;
+}
+
+.event-date {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.event h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 24px;
+  margin: 9px 0;
+}
+
+.event p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 0;
+}
+
+.song-card {
+  border: 1px solid #744053;
+  background: linear-gradient(135deg, #351925, #21131c);
+  border-radius: 15px;
+  padding: 35px 22px;
+  text-align: center;
+  max-width: 520px;
+  margin: auto;
+}
+
+.song-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.song-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 8px;
+}
+
+.song-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.song-link {
+  display: inline-block;
+  color: var(--pink);
+  border: 1px solid #a85d79;
+  border-radius: 25px;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.photo {
+  background: #f2e4df;
+  padding: 9px 9px 25px;
+  transform: rotate(-2deg);
+  box-shadow: 0 8px 25px #0005;
+}
+
+.photo:nth-child(even) { transform: rotate(2deg); }
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: #d6b9c3;
+}
+
+.photo figcaption {
+  color: #5a283c;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  text-align: center;
+  padding-top: 12px;
+}
+
+.photo-placeholder {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #542b40, #a75e79);
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.letter {
+  background: linear-gradient(145deg, #f4e4df, #e8cbd2);
+  color: #472332;
+  padding: 35px 25px;
+  border-radius: 4px;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 15px 40px #0004;
+}
+
+.letter h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.letter p {
+  line-height: 2;
+  font-size: 13px;
+}
+
+.final-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 6vw, 39px) !important;
+  font-style: italic;
+  line-height: 1.5 !important;
+  margin: 30px 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 55px 0 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .9s, transform .9s;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 480px) {
+  .gallery { gap: 10px; }
+  .photo { padding: 6px 6px 19px; }
+  .photo figcaption { font-size: 11px; }
+  section { padding: 55px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="envelope-wrap">
+    <div class="small-label">Una pequeña sorpresa para ti</div>
+    <div class="envelope" onclick="openLetter()">
+      <div class="heart">♥</div>
+    </div>
+    <h2 class="serif" style="font-weight:400;font-size:30px">
+      Tengo algo que quiero recordar contigo.
+    </h2>
+    <p style="color:#c6aeb8;font-size:12px;line-height:2">
+      He preparado un pequeño recorrido por nuestros recuerdos.
+    </p>
+    <button class="open-btn" onclick="openLetter()">ABRIR MI SORPRESA ♥</button>
+  </div>
+</div>
+
+<main>
+
+<header class="hero">
+  <div class="small-label">Nuestra historia · 2026</div>
+  <h1 class="serif">Clau <span>&</span> Rus</h1>
+  <div class="subtitle">Dos personas · Una bonita coincidencia</div>
+  <p class="hero-description">
+    No sabía que conocer a alguien en el trabajo
+    terminaría convirtiéndose en una historia
+    que quisiera guardar para siempre.
+  </p>
+  <div class="scroll">DESLIZA PARA DESCUBRIR ↓</div>
+</header>
+
+<section class="fade">
+  <div class="section-label">Capítulo uno</div>
+  <h2 class="section-title">Todo comenzó sin planearlo</h2>
+  <p class="intro-text">
+    A finales de octubre de 2026 te vi llegar al trabajo.
+    Me llamaste la atención y nació esa curiosidad:
+    quería saber tu nombre, quería escuchar tu voz
+    y quería conocerte un poquito más.
+    Sin saberlo, estaba comenzando algo muy bonito.
+  </p>
+</section>
+
+<section class="fade">
+  <div class="section-label">Nuestros recuerdos</div>
+  <h2 class="section-title">Pequeños momentos, grandes historias</h2>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-date">Finales de octubre de 2026</div>
+      <h3>La primera vez que te vi</h3>
+      <p>
+        Llegaste al trabajo y algo de ti llamó mi atención.
+        Quería conocer tu nombre y escuchar tu voz.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">1 de noviembre de 2026</div>
+      <h3>El primer mensaje</h3>
+      <p>
+        Me animé a escribirte. Un mensaje que hoy forma
+        parte del comienzo de nuestra historia.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">4 de noviembre de 2026</div>
+      <h3>Nuestra primera cita y nuestro primer beso</h3>
+      <p>
+        Te invité a salir. Después de horas de plática,
+        me dijiste que yo te traía. Y entonces llegó
+        nuestro primer beso. Un momento que quiero recordar.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">20 de noviembre de 2026</div>
+      <h3>Un regalo para mí</h3>
+      <p>
+        Me regalaste una tacita por el Día del Hombre.
+        Un detalle que guardo con mucho cariño.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">17 de diciembre de 2026</div>
+      <h3>Elegirnos</h3>
+      <p>
+        Te pedí que fueras mi novia. También quise
+        sorprenderte con un anillo, un peluche y un bolso.
+        Un día muy especial para nosotros.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">24 de diciembre de 2026</div>
+      <h3>Una Navidad especial</h3>
+      <p>
+        Una fecha que quiero conservar entre nuestros recuerdos.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="event-date">25 de diciembre de 2026</div>
+      <h3>Un regalo de Minecraft</h3>
+      <p>
+        Me regalaste unos juguetes armables de LEGO de Minecraft.
+        Gracias por pensar en mí y por ese bonito detalle.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="fade">
+  <div class="section-label">Nuestra canción</div>
+  <h2 class="section-title">Hay canciones que dicen lo que sentimos</h2>
+  <div class="song-card">
+    <div class="song-icon">♫</div>
+    <div class="small-label">Una canción que te dediqué</div>
+    <h3>Tú de qué vas</h3>
+    <p>Franco de Vita</p>
+    <a class="song-link"
+       href="https://www.youtube.com/results?search_query=Franco+de+Vita+Tu+de+que+vas"
+       target="_blank" rel="noopener">
+       ESCUCHAR NUESTRA CANCIÓN ↗
+    </a>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="section-label">Nuestros recuerdos en imágenes</div>
+  <h2 class="section-title">Un pedacito de nosotros</h2>
+  <p class="intro-text" style="margin-bottom:35px">
+    Aquí irán nuestras fotografías favoritas.
+    Cada imagen tendrá su propia historia.
+  </p>
+
+  <div class="gallery">
+
+    <figure class="photo">
+      <div class="photo-placeholder">♥</div>
+      <figcaption>Nuestro primer recuerdo</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <div class="photo-placeholder">♡</div>
+      <figcaption>Una sonrisa tuya</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <div class="photo-placeholder">♥</div>
+      <figcaption>Un momento juntos</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <div class="photo-placeholder">♡</div>
+      <figcaption>De esos días bonitos</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="fade">
+  <div class="section-label">Una carta para ti</div>
+  <h2 class="section-title">Clau, quiero decirte algo</h2>
+
+  <div class="letter">
+    <h3>Para ti, con cariño.</h3>
+    <p>
+      No sé qué nos tenga preparado el futuro,
+      pero sí sé que me gusta lo que estamos construyendo.
+      Me gusta conocerte, compartir momentos contigo,
+      descubrir nuevas cosas de ti y crear recuerdos juntos.
+    </p>
+
+    <p>
+      No necesitamos tener una historia de muchos años
+      para valorar lo bonito que estamos viviendo.
+      Apenas estamos comenzando y todavía nos quedan
+      muchísimas experiencias por compartir.
+    </p>
+
+    <p class="final-quote">
+      «Entre tantas personas que pude conocer,
+      qué bonito fue coincidir contigo».
+    </p>
+
+    <p>Con mucho cariño,</p>
+    <h3>Rus ♥</h3>
+  </div>
+</section>
+
+<footer>
+  HECHO CON CARIÑO · CLAU & RUS · 2026
+  <p style="margin-top:15px">Y que esta sea apenas la primera página.</p>
+</footer>
+
+</main>
+
+<script>
+function openLetter() {
+  document.getElementById('intro').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
